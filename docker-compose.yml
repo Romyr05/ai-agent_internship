@@ -1,0 +1,21 @@
+services:
+  fastapi:
+    build: .
+    restart: unless-stopped
+    environment:
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY}
+      - STATUS_API_KEY=${STATUS_API_KEY}
+    networks:
+      - n8n-net
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.fastapi.rule=Host(`fastapi.srv1776638.hstgr.cloud`) && PathPrefix(`/status`)
+      - traefik.http.routers.fastapi.entrypoints=websecure
+      - traefik.http.routers.fastapi.tls.certresolver=letsencrypt
+      - traefik.http.services.fastapi.loadbalancer.server.port=8000
+
+networks:
+  n8n-net:
+    name: n8n-tu2x_default
+    external: true
