@@ -1,7 +1,7 @@
 .env
-claude
-codex
-*pycache*
-CLAUDE*
-venv
-
+venv/
+__pycache__/
+.claude/
+.codex/
+.agents/
+CLAUDE.md
