@@ -18,7 +18,7 @@ supabase = create_client(SUPABASE_URL, SUPABASE_SECRET_KEY)
 
 app = FastAPI()
 
-TERMINAL_STATUSES = {"posted", "failed", "expired"}
+TERMINAL_STATUSES = {"posted", "failed", "expired", "superseded"}
 
 
 # --- Payload contract: FastAPI rejects anything that doesn't match (422) ---
@@ -27,8 +27,8 @@ class Callback(BaseModel):
     platform: str
     topic: str
     caption: str
-    image_url: str
-    status: Literal["pending", "approved", "rejected", "posted", "failed", "expired"]
+    image_urls: list[str]
+    status: Literal["pending", "approved", "rejected", "posted", "failed", "expired", "superseded"]
     feedback: str | None = None
     campaign: str
 
