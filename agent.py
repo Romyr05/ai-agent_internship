@@ -37,14 +37,14 @@ def make_captions(platform : str, topic: str, previous_caption: str = None, revi
 
 n8n_webhook_url = os.environ.get("n8n_webhook_url")
 
-def post_to_n8n(job_id: str, platform: str,  topic: str, caption: str,image_url: str, campaign: str):
+def post_to_n8n(job_id: str, platform: str, topic: str, caption: str, image_urls: list, campaign: str):
     payload = {
         "job_id": job_id,
-        "platform" : platform,
-        "topic" : topic,
-        "caption" :caption,
-        "image_url": image_url,
-        "campaign": campaign
+        "platform": platform,
+        "topic": topic,
+        "caption": caption,
+        "image_urls": image_urls,
+        "campaign": campaign,
     }
     response = httpx.post(n8n_webhook_url, json = payload, timeout = 90.0)
     response.raise_for_status()
@@ -107,7 +107,7 @@ def main():
     campaign = "Testing_stage"
     platform = "Linkedin"
     topic = "shipping"
-    image_url = "https://hvtemofoyvxccmnptimj.supabase.co/storage/v1/object/public/wsl_fileBucket/WSL_Advertisement_Image.jpeg"
+    image_urls = ["https://hvtemofoyvxccmnptimj.supabase.co/storage/v1/object/public/wsl_fileBucket/WSL_Advertisement_Image.jpeg"]
 
     caption_body = make_captions(platform, topic).choices[0].message.content
 
@@ -115,7 +115,7 @@ def main():
         # New job_id every round: each attempt is its own approval job / DB row
         job_id = str(uuid.uuid4())
         caption = f"{caption_body}\n\n{build_UTM(platform, campaign)}"
-        post_to_n8n(job_id, platform, topic, caption, image_url, campaign)
+        post_to_n8n(job_id, platform, topic, caption, image_urls, campaign)
         print(f"[round {round_no}/{MAX_ROUNDS}] job {job_id} sent to n8n, polling for verdict...")
 
         verdict = poll_status(job_id)
