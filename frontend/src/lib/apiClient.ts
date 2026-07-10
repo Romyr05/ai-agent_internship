@@ -11,6 +11,6 @@ export async function api(path: string, init: RequestInit = {}){
         },
     })
 
-    if (res.ok) throw new Error(`${res.status} ${await res.text()}`)
-    return res.json
+    if (!res.ok) throw new Error(`${res.status} ${await res.text()}`)
+    return res.json()
 }
