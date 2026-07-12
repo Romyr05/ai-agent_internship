@@ -4,7 +4,7 @@ import { api } from '../lib/apiClient'
 
 export function useJobs(filters : {status?:string, campaign?:string} = {})  {
     const params = new URLSearchParams(
-        Object.entries(filters).filter(([k,v])=> v != null) as [string,string][]
+        Object.entries(filters).filter(([,v])=> v != null) as [string,string][]
     )
 
     const qs = params.toString()

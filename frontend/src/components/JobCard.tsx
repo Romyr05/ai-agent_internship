@@ -16,7 +16,8 @@ export function JobCard({
     >
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-base">
-          {job.platform} — {job.topic}
+          {job.platform}
+          {job.topic ? ` — ${job.topic}` : ""}
         </CardTitle>
         <StatusBadge status={job.status} />
       </CardHeader>
