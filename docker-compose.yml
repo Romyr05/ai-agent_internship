@@ -6,11 +6,13 @@ services:
       - SUPABASE_URL=${SUPABASE_URL}
       - SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY}
       - STATUS_API_KEY=${STATUS_API_KEY}
+      - openrouter_api_key=${openrouter_api_key}
+      - n8n_webhook_url=${n8n_webhook_url}
     networks:
       - n8n-net
     labels:
       - traefik.enable=true
-      - traefik.http.routers.fastapi.rule=Host(`fastapi.srv1776638.hstgr.cloud`) && PathPrefix(`/status`)
+      - traefik.http.routers.fastapi.rule=Host(`fastapi.srv1776638.hstgr.cloud`) && (PathPrefix(`/status`) || PathPrefix(`/me`) || PathPrefix(`/jobs`) || PathPrefix(`/images`) || PathPrefix(`/draft`) || PathPrefix(`/submit`))
       - traefik.http.routers.fastapi.entrypoints=websecure
       - traefik.http.routers.fastapi.tls.certresolver=letsencrypt
       - traefik.http.services.fastapi.loadbalancer.server.port=8000
