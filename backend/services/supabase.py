@@ -29,6 +29,16 @@ def get_job_status_row(job_id: str) -> dict | None:
     return result.data[0] if result.data else None
 
 
+def insert_job_row(row: dict) -> dict:
+    return supabase.table("message").insert(row).execute().data[0]
+
+
+def update_job_status(job_id: str, status: str) -> None:
+    supabase.table("message").update(
+        {"status": status, "updated_at": "now()"}
+    ).eq("job_id", job_id).execute()
+
+
 def upsert_job_row(row: dict) -> None:
     supabase.table("message").upsert(row, on_conflict="job_id").execute()
 

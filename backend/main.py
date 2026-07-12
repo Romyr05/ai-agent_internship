@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import callbacks, images, jobs, me
+from routers import callbacks, drafting, images, jobs, me
 
 
 def create_app() -> FastAPI:
@@ -16,6 +16,7 @@ def create_app() -> FastAPI:
 
     app.include_router(me.router)
     app.include_router(jobs.router)
+    app.include_router(drafting.router)
     app.include_router(images.router)
     app.include_router(callbacks.router)
     return app
