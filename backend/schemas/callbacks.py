@@ -8,9 +8,6 @@ from pydantic import BaseModel
 class Callback(BaseModel):
     job_id: UUID
     platform: str
-    # Legacy agent.py field; web-app jobs have no topic, so the n8n echo
-    # may omit it or send null.
-    topic: str | None = None
     caption: str
     image_urls: list[str]
     status: Literal["pending", "approved", "rejected", "posted", "failed", "expired", "superseded"]
