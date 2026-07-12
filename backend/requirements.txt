@@ -3,3 +3,6 @@ uvicorn
 supabase
 python-dotenv
 PyJWT[crypto]
+pydantic-settings
+openai
+httpx
