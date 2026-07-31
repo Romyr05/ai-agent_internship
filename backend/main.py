@@ -9,7 +9,7 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:5173"],
+        allow_origins=["http://localhost:5173","https://app.srv1776638.hstgr.cloud"],
         allow_methods=["*"],
         allow_headers=["*"],
     )
