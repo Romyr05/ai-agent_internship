@@ -24,12 +24,13 @@ def make_captions(platform : str, topic: str, previous_caption: str = None, revi
         prompt += f"\n\nA previous caption was rejected by the marketing team. Previous caption:\n{previous_caption}\n\nRevision instruction: {revision_note}\nWrite an improved caption that follows the instruction."
 
     completion = client.chat.completions.create(
-    model="tencent/hy3:free", # You can change this to any model on OpenRouter
+    model="nvidia/nemotron-3-ultra-550b-a55b:free", # You can change this to any model on OpenRouter
     messages=[
         {
         "role": "user",
         "content": prompt
-    }]
+    },
+    ],
     )
 
     return completion
