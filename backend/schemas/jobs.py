@@ -1,5 +1,3 @@
-from typing import Any
-
 from pydantic import BaseModel
 
 from services.generation import split_caption
@@ -16,10 +14,13 @@ class JobOut(BaseModel):
     image_urls: list[str]
     status: str
     feedback: str | None
-    refinement_history: list[Any] | None
     campaign: str
     created_at: str
     updated_at: str
+    publish_at: str | None
+    batch_id: str | None
+    batch_name: str | None
+    with_link: bool
 
     @classmethod
     def from_row(cls, row: dict) -> "JobOut":
@@ -40,8 +41,12 @@ class JobOut(BaseModel):
             image_urls=row["image_urls"],
             status=row["status"],
             feedback=row["feedback"],
-            refinement_history=row["refinement_history"],
             campaign=row["campaign"],
             created_at=row["created_at"],
             updated_at=row["updated_at"],
+            publish_at=row["publish_at"],
+            batch_id=row["batch_id"],
+            batch_name=row["batch_name"],
+            # Legacy rows predate the column; they were all built with links.
+            with_link=row["with_link"] if row["with_link"] is not None else True,
         )

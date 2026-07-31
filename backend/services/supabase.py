@@ -29,6 +29,20 @@ def get_job_status_row(job_id: str) -> dict | None:
     return result.data[0] if result.data else None
 
 
+def max_batch_seq() -> int:
+    # Legacy rows have batch_seq NULL, and Postgres sorts NULLs first in
+    # descending order — filter them out so the first row is the real max.
+    result = (
+        supabase.table("message")
+        .select("batch_seq")
+        .not_.is_("batch_seq", "null")
+        .order("batch_seq", desc=True)
+        .limit(1)
+        .execute()
+    )
+    return result.data[0]["batch_seq"] if result.data else 0
+
+
 def insert_job_row(row: dict) -> dict:
     return supabase.table("message").insert(row).execute().data[0]
 

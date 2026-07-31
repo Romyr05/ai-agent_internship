@@ -1,4 +1,5 @@
-from typing import Any, Literal
+from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field
@@ -6,6 +7,8 @@ from pydantic import BaseModel, Field
 
 class DraftRequest(BaseModel):
     prompt: str
+    platform: Literal["Linkedin", "Facebook"]
+    with_link: bool = True
     previous_caption: str | None = None
     refinement_note: str | None = None
 
@@ -15,8 +18,9 @@ class DraftOut(BaseModel):
 
 
 class SubmitRequest(BaseModel):
-    caption: str
-    platforms: list[Literal["Linkedin", "Facebook"]] = Field(min_length=1)
-    image_urls: list[str] = Field(min_length=1)
+    # platform -> the exact caption to send for it (with {{LINK}} placeholder)
+    captions: dict[Literal["Linkedin", "Facebook"], str] = Field(min_length=1)
+    image_urls: list[str]  # may be empty: text-only posts allowed
     parent_job_id: UUID | None = None
-    refinement_history: list[Any] | None = None
+    publish_at: datetime | None = None
+    with_link: bool = True
