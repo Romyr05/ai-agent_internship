@@ -5,9 +5,11 @@ import type { Job } from "@/lib/types"
 export function JobCard({
   job,
   onSelect,
+  title,
 }: {
   job: Job
   onSelect?: (jobId: string) => void
+  title?: string
 }) {
   return (
     <Card
@@ -16,8 +18,7 @@ export function JobCard({
     >
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-base">
-          {job.platform}
-          {job.topic ? ` — ${job.topic}` : ""}
+          {title ?? `${job.platform}${job.topic ? ` — ${job.topic}` : ""}`}
         </CardTitle>
         <StatusBadge status={job.status} />
       </CardHeader>

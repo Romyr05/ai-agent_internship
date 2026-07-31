@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import type { JobStatus } from "@/lib/types"
+import { STATUS_LABELS, type JobStatus } from "@/lib/types"
 
 const STATUS_STYLES: Record<JobStatus, string> = {
   pending: "bg-amber-100 text-amber-800",
@@ -12,5 +12,5 @@ const STATUS_STYLES: Record<JobStatus, string> = {
 }
 
 export function StatusBadge({ status }: { status: JobStatus }) {
-  return <Badge className={STATUS_STYLES[status]}>{status}</Badge>
+  return <Badge className={STATUS_STYLES[status]}>{STATUS_LABELS[status]}</Badge>
 }

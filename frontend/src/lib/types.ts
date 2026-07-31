@@ -9,6 +9,18 @@ export type JobStatus =
   | "expired"
   | "superseded"
 
+// Display names only — API/DB keep the raw status values (a filter still
+// sends ?status=pending).
+export const STATUS_LABELS: Record<JobStatus, string> = {
+  pending: "waiting for approval",
+  approved: "approved",
+  rejected: "rejected",
+  posted: "posted",
+  failed: "failed",
+  expired: "expired",
+  superseded: "superseded",
+}
+
 export interface RefinementTurn {
   prompt: string
   response: string
@@ -25,8 +37,11 @@ export interface Job {
   image_urls: string[]
   status: JobStatus
   feedback: string | null
-  refinement_history: RefinementTurn[] | null
   campaign: string
   created_at: string
   updated_at: string
+  publish_at: string | null
+  batch_id: string | null
+  batch_name: string | null
+  with_link: boolean
 }

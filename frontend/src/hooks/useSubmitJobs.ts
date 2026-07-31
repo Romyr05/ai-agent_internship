@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api } from '../lib/apiClient'
-import type { Job, RefinementTurn } from '../lib/types'
+import type { Job } from '../lib/types'
 
 interface SubmitVars {
-    caption: string
-    platforms: string[]
+    captions: Record<string, string>
     image_urls: string[]
     parent_job_id?: string
-    refinement_history?: RefinementTurn[]
+    publish_at?: string | null
+    with_link: boolean
 }
 
 export function useSubmitJobs() {

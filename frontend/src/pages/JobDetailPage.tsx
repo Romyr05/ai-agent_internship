@@ -33,7 +33,7 @@ export function JobDetailPage({
   return (
     <div className="mx-auto max-w-3xl p-6">
       <Button variant="ghost" onClick={onBack} className="mb-4 -ml-2">
-        ← Back to jobs
+        ← Back
       </Button>
 
       {isLoading && <p className="text-muted-foreground">Loading job...</p>}
@@ -84,9 +84,10 @@ export function JobDetailPage({
           )}
 
           {/* Actionable queue is `rejected` only — revision happens in the
-              editor, which loads caption_without_utm + refinement_history
-              from this job; the button disappears once polling flips the
-              job to `superseded` after a successful resubmit. */}
+              editor, which loads caption_without_utm + image_urls from this
+              job (revisions start with a fresh refinement history); the button
+              disappears once polling flips the job to `superseded` after a
+              successful resubmit. */}
           {job.status === "rejected" && (
             <Button onClick={() => onRevise?.(job)}>Revise in editor</Button>
           )}
